@@ -227,3 +227,10 @@
   - **V-02 (P1)**：修正 `G4-1` 虹吸等寬容器流體體積守恆（左降右升同步）並補上細管／粗管毛細對照。
   - **V-03～V-06 (P2)**：補繪 `G6-3` 定／動滑輪與槓桿刻度並將巨石調為 `160 kg`；加入 `G3-1` 金屬篩選前置鎖；新增 `prefers-reduced-motion` 與窄視窗熱點安全區；將 `G3-2` 影片大幅壓縮（MP4 16.09 MB → 1.88 MB、WebM 17.58 MB → 5.06 MB）。
 - **複驗與上線**：加權總分由 90.0 提升至 **99.0 / 100（✅ 通過）**，並同步重新部署至 Cloudflare Pages 與 GitHub Pages。
+
+
+---
+
+## 2026-12-14｜Day 1（收錄至入口網站）：上架黑熊老師自然科學數位教材中心
+
+- **完成項目**：依 `science-portal-update` 規範，於 `prayer168/science-portal`（commit `3d8b94f`）將正式版 **`https://christmas-science-escape.pages.dev/`** 以 `🎄 星光科學工坊｜聖誕自然科學密室逃脫` 加入 **`休閒（動動腦）`** 頁籤（同步寫入 `staticPortalEntries`、`DEFAULT_DATA` 與 `MATERIAL_ICON_MAP`），並經 `poll_deploy.py` 確認已正式上線。
