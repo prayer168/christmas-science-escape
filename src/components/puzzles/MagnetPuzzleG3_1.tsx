@@ -13,6 +13,7 @@ type TestItem = 'gold' | 'aluminum' | 'iron';
 export function MagnetPuzzleG3_1({ onSolved, onAttempt }: PuzzleProps) {
   const { audioMode } = useGameStore();
   const [testedItem, setTestedItem] = useState<TestItem | null>(null);
+  const [ironFound, setIronFound] = useState(false);
   const [handPole, setHandPole] = useState<'N' | 'S'>('S');
   const [sleighX, setSleighX] = useState(195);
   const [solved, setSolved] = useState(false);
@@ -24,8 +25,9 @@ export function MagnetPuzzleG3_1({ onSolved, onAttempt }: PuzzleProps) {
     setTestedItem(item);
     onAttempt();
     if (item === 'iron') {
+      setIronFound(true);
       soundEngine.playSparkle(audioMode);
-      setFeedback('✓ 鐵鑰匙「喀噠」吸住了！磁鐵只會吸引含鐵、鈷、鎳的物質。現在來推冰道上的雪橇吧！');
+      setFeedback('✓ 鐵鑰匙「喀噠」吸住了！磁鐵只會吸引含鐵、鈷、鎳的物質。現在可以推動冰道雪橇了！');
     } else {
       soundEngine.playError(audioMode);
       setFeedback(
@@ -38,6 +40,11 @@ export function MagnetPuzzleG3_1({ onSolved, onAttempt }: PuzzleProps) {
 
   const handlePush = () => {
     onAttempt();
+    if (!ironFound) {
+      soundEngine.playError(audioMode);
+      setFeedback('請先完成「步驟一」：測試並找出能被磁鐵吸引的含鐵零件（鐵鑰匙），再推動雪橇！');
+      return;
+    }
     if (handPole === 'N') {
       soundEngine.playSparkle(audioMode);
       setSleighX(458);

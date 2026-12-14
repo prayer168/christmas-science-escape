@@ -202,3 +202,28 @@
   - 總耗時僅 **12 分 28 秒**（Blender 5.3 `BLENDER_EEVEE` 批次渲染 4,680 幀 720p ＋ 13 軌聖誕八音盒合成 ＋ 13 份 DaVinci Resolve 21.1 `.otio` ＋ 13 份對時繁中 `.vtt`/`.srt` ＋ FFmpeg 26 支雙編碼網頁影片與 13 張封面圖）。
   - 升級 `src/app/App.tsx` 加入全螢幕電影級「開場動畫劇院」與「破關結尾動畫劇院」，完整串起「開場動畫 → 4 大商業繪本 2.5D 房間自由探索 → 12 關 3D 影片線索＋商業級互動 SVG 實驗 → 破關結尾動畫 → 拆禮盒與全螢幕互動 3D 科技聖誕水晶球」的終極閉環！
 - **🎬 影片素材／B-Roll 紀錄**：全 14 支 `.blend` 原始檔（`pipeline/output/blend/`）與 `.otio` 時間軸（`pipeline/output/resolve/`）皆已完整歸檔，未來製作開發紀錄影片時可直接匯入 DaVinci Resolve 21.1 混剪成超震撼的幕後花絮！
+
+
+---
+
+## 2026-12-14｜Day 1（正式打包部署上線）：公開網址發布與 Cloudflare Pages 一鍵部署就緒
+
+- **完成項目**：
+  - 調整 `vite.config.ts`（`base: './'`）、`levelsData.ts` 與 `worldMap.ts` 為跨根網域與子路徑通用的相對媒體路徑。
+  - 建立 `public/_headers`（確保 `.vtt` 繁中字幕回傳 `Content-Type: text/vtt; charset=utf-8` 與 CORS 標頭）、`.github/workflows/deploy-pages.yml`（推送自動部署）與 `deploy-cloudflare.ps1`（一鍵部署至 Cloudflare Pages 零流量費）。
+  - 推送全專案至 GitHub（`https://github.com/prayer168/christmas-science-escape`）並自動部署至公開網址：**`https://prayer168.github.io/christmas-science-escape/`**。
+- **🎬 影片素材／B-Roll 紀錄**：在平板與手機上直接掃描 QR Code 或開啟公開網址，拍攝「學生／老師實際在平板全螢幕闖關並搖晃 3D 科技聖誕水晶球」作為開發紀錄片最完美的結尾！
+
+
+- **Cloudflare Pages 正式上線驗證**：已透過本機已授權之 Wrangler 完成全 66 個檔案與 `_headers` 上傳，正式公開網址 **`https://christmas-science-escape.pages.dev/`** 驗證回傳 `HTTP 200`（無限流量＋全球 CDN 加速）。
+
+
+---
+
+## 2026-12-14｜Day 1（`verify-content` 科學查證與修正複驗）：清零 2 項 P1 科學模型與 4 項 P2 優化並雙雲端更新
+
+- **查證發現與修正**（詳見 `verify_content_report.md`）：
+  - **V-01 (P1)**：修正 `G4-2` 電路 SVG 導線精準接於燈泡黃銅螺紋側與底部灰色接點（避免誤導接在玻璃頂端）。
+  - **V-02 (P1)**：修正 `G4-1` 虹吸等寬容器流體體積守恆（左降右升同步）並補上細管／粗管毛細對照。
+  - **V-03～V-06 (P2)**：補繪 `G6-3` 定／動滑輪與槓桿刻度並將巨石調為 `160 kg`；加入 `G3-1` 金屬篩選前置鎖；新增 `prefers-reduced-motion` 與窄視窗熱點安全區；將 `G3-2` 影片大幅壓縮（MP4 16.09 MB → 1.88 MB、WebM 17.58 MB → 5.06 MB）。
+- **複驗與上線**：加權總分由 90.0 提升至 **99.0 / 100（✅ 通過）**，並同步重新部署至 Cloudflare Pages 與 GitHub Pages。

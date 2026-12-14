@@ -192,7 +192,7 @@ export const LEVELS: LevelDefinition[] = [
     curriculumCodes: ['INe-Ⅱ-8', 'INe-Ⅱ-9'],
     roomTitle: '聖誕樹彩燈配電箱',
     roomEmoji: '💡',
-    mysteryHook: '聖誕樹上兩顆主彩燈熄滅了！而且聖誕老人要求：萬一其中一顆燈泡燒壞，另一顆依然要保持發亮！',
+    mysteryHook: '聖誕樹配電箱主迴路異常！聖誕老人要求改接獨立支路：萬一其中一顆燈泡燒壞，另一顆依然要保持發亮！',
     observationQuestion: '導線要接到燈泡的哪兩個位置才會亮？拆掉一顆燈泡時，哪種接法能讓另一顆繼續亮？',
     videoSlug: 'clue_g4_2_circuit',
     storyboard: [
