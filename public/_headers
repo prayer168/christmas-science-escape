@@ -1,0 +1,12 @@
+# Cloudflare Pages 標頭設定：確保繁體中文 WebVTT 字幕與影音串流跨裝置相容
+/media/subtitles/*.vtt
+  Content-Type: text/vtt; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+
+/media/videos/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+
+/media/scenes/*
+  Cache-Control: public, max-age=604800

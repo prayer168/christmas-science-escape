@@ -1,0 +1,17 @@
+# Dependencies & Build
+node_modules/
+dist/
+*.local
+
+# Heavy local production intermediates (Blender frames / .blend / master WAV & MP4)
+pipeline/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

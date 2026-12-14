@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: #070d1d;
+    color: #fdf6e3;
+    user-select: none;
+  }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes currentFlow {
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0px) scale(0.8); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: translateY(-42px) scale(1.15); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+.animate-current-flow {
+  animation: currentFlow 0.9s linear infinite;
+}
+
+.animate-bubble {
+  animation: bubbleRise 2.4s ease-in infinite;
+}
+
+.game-hud-glass {
+  background: linear-gradient(155deg, rgba(13, 23, 46, 0.78), rgba(8, 15, 31, 0.88));
+  border: 1px solid rgba(244, 162, 97, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(253, 246, 227, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.game-panel-overlay {
+  background: radial-gradient(circle at 50% 0%, rgba(27, 67, 50, 0.38), rgba(9, 16, 33, 0.94) 60%);
+  border: 1px solid rgba(244, 162, 97, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(253, 246, 227, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+/* 自訂細緻捲軸（僅用於關卡實驗疊層內） */
+.game-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.game-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+.game-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 162, 97, 0.45);
+  border-radius: 9999px;
+}
